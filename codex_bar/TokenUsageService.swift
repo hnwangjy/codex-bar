@@ -90,6 +90,8 @@ nonisolated enum OpenAIPriceCatalog {
     // OpenAI ChatGPT Work and Codex pricing, checked 2026-10-01. Values are USD per 1M tokens.
     static func pricing(for rawModel: String) -> ModelPricing? {
         let model = rawModel.lowercased()
+        // Standard short-context rates: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+        if model.hasPrefix("gpt-6.3-astra") { return .init(inputPerMillion: 8, cachedInputPerMillion: 0.4, outputPerMillion: 40) }
         // Standard USD rates checked 2026-11-23: https://learn.chatgpt.com/docs/pricing
         if model.hasPrefix("gpt-6.2-astra") { return .init(inputPerMillion: 8, cachedInputPerMillion: 0.4, outputPerMillion: 40) }
         if model.hasPrefix("gpt-6.2-sol") { return .init(inputPerMillion: 2, cachedInputPerMillion: 0.1, outputPerMillion: 10) }
